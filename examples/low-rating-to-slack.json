@@ -1,0 +1,118 @@
+{
+	"name": "Low-rating reviews to Slack (ReviewLake)",
+	"nodes": [
+		{
+			"id": "a1f0c7de-0001-4000-8000-000000000001",
+			"name": "New reviews",
+			"type": "n8n-nodes-reviewlake.reviewLakeTrigger",
+			"typeVersion": 1,
+			"position": [0, 0],
+			"webhookId": "a1f0c7de-0001-4000-8000-0000000000aa",
+			"parameters": { "events": ["reviews.new"], "options": {} }
+		},
+		{
+			"id": "a1f0c7de-0001-4000-8000-000000000002",
+			"name": "More than 100?",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.2,
+			"position": [220, 0],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict",
+						"version": 2
+					},
+					"combinator": "and",
+					"conditions": [
+						{
+							"id": "a1f0c7de-0001-4000-8000-0000000000b1",
+							"leftValue": "={{ $json.data.has_more }}",
+							"rightValue": "",
+							"operator": { "type": "boolean", "operation": "true", "singleValue": true }
+						}
+					]
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "a1f0c7de-0001-4000-8000-000000000003",
+			"name": "Get them all",
+			"type": "n8n-nodes-reviewlake.reviewLake",
+			"typeVersion": 1,
+			"position": [460, -120],
+			"parameters": {
+				"resource": "job",
+				"operation": "getReviews",
+				"jobId": "={{ $json.data.job_id }}",
+				"change": "new",
+				"returnAll": true,
+				"simplify": true
+			}
+		},
+		{
+			"id": "a1f0c7de-0001-4000-8000-000000000004",
+			"name": "Split out reviews",
+			"type": "n8n-nodes-base.splitOut",
+			"typeVersion": 1,
+			"position": [460, 120],
+			"parameters": { "fieldToSplitOut": "data.reviews", "options": {} }
+		},
+		{
+			"id": "a1f0c7de-0001-4000-8000-000000000005",
+			"name": "3 stars or fewer",
+			"type": "n8n-nodes-base.filter",
+			"typeVersion": 2.2,
+			"position": [700, 0],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict",
+						"version": 2
+					},
+					"combinator": "and",
+					"conditions": [
+						{
+							"id": "a1f0c7de-0001-4000-8000-0000000000b2",
+							"leftValue": "={{ $json.rating ?? 5 }}",
+							"rightValue": 3,
+							"operator": { "type": "number", "operation": "lte" }
+						}
+					]
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "a1f0c7de-0001-4000-8000-000000000006",
+			"name": "Tell the team",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.3,
+			"position": [940, 0],
+			"webhookId": "a1f0c7de-0001-4000-8000-0000000000ab",
+			"parameters": {
+				"select": "channel",
+				"channelId": { "__rl": true, "mode": "name", "value": "#reviews" },
+				"text": "={{ $json.rating }}★ on {{ $json.publisher }} for {{ $json.client_reference_id ?? $json.location_id }}\n{{ $json.text ?? '(no text)' }}\n{{ $json.author_name ?? '' }}",
+				"otherOptions": {}
+			}
+		}
+	],
+	"connections": {
+		"New reviews": { "main": [[{ "node": "More than 100?", "type": "main", "index": 0 }]] },
+		"More than 100?": {
+			"main": [
+				[{ "node": "Get them all", "type": "main", "index": 0 }],
+				[{ "node": "Split out reviews", "type": "main", "index": 0 }]
+			]
+		},
+		"Get them all": { "main": [[{ "node": "3 stars or fewer", "type": "main", "index": 0 }]] },
+		"Split out reviews": { "main": [[{ "node": "3 stars or fewer", "type": "main", "index": 0 }]] },
+		"3 stars or fewer": { "main": [[{ "node": "Tell the team", "type": "main", "index": 0 }]] }
+	},
+	"settings": { "executionOrder": "v1" }
+}

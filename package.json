@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-reviewlake",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n node for the ReviewLake reviews API: Google, Tripadvisor, Booking.com and 50+ review sites, with a trigger for new reviews",
   "license": "MIT",
   "homepage": "https://docs.reviewlake.io",

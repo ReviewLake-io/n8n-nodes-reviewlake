@@ -1,12 +1,12 @@
 # ReviewLake n8n node: Google reviews, Tripadvisor, Booking.com and 50+ sites
 
-This is an [n8n](https://n8n.io) community node for the [ReviewLake reviews API](https://docs.reviewlake.io).
+This is an [n8n](https://n8n.io) community node for the [ReviewLake reviews API](https://docs.reviewlake.io/?utm_source=github&utm_medium=n8n-nodes-reviewlake).
 Start a workflow when a location gets a new review, or read the reviews of every location you
 monitor. Reviews from Google, Tripadvisor, Booking.com and 50+ other review sites come in one format.
 
-- **Docs:** [docs.reviewlake.io](https://docs.reviewlake.io)
-- **API key:** [get API access](https://reviewlake.io/contact?utm_source=github&utm_medium=readme&utm_campaign=n8n-node).
-  30 days free, on up to 5 locations across 3 review sites. No card needed.
+**[Get an API key](https://reviewlake.io/contact?utm_source=github&utm_medium=n8n-nodes-reviewlake)** · [Docs](https://docs.reviewlake.io/?utm_source=github&utm_medium=n8n-nodes-reviewlake) · [API reference](https://docs.reviewlake.io/api-reference?utm_source=github&utm_medium=n8n-nodes-reviewlake) · [Review sites](https://docs.reviewlake.io/guides/sites?utm_source=github&utm_medium=n8n-nodes-reviewlake)
+
+30 days free, on up to 5 locations across 3 review sites. No card needed.
 
 ## Installation
 
@@ -55,11 +55,11 @@ credentials and your channel. Each new review with 3 stars or fewer, from any si
 
 ## Review sites
 
-[Google](https://reviewlake.io/sources/google-reviews-api?utm_source=github&utm_medium=readme&utm_campaign=n8n-node),
-[Tripadvisor](https://reviewlake.io/sources/tripadvisor-reviews-api?utm_source=github&utm_medium=readme&utm_campaign=n8n-node),
-[Booking.com](https://reviewlake.io/sources/booking-com-reviews-api?utm_source=github&utm_medium=readme&utm_campaign=n8n-node),
-[Trustpilot](https://reviewlake.io/sources/trustpilot-reviews-api?utm_source=github&utm_medium=readme&utm_campaign=n8n-node)
-and more: see [supported sites](https://docs.reviewlake.io/guides/sites). Every rating is on a 0 to 5 scale.
+[Google](https://reviewlake.io/sources/google-reviews-api?utm_source=github&utm_medium=n8n-nodes-reviewlake),
+[Tripadvisor](https://reviewlake.io/sources/tripadvisor-reviews-api?utm_source=github&utm_medium=n8n-nodes-reviewlake),
+[Booking.com](https://reviewlake.io/sources/booking-com-reviews-api?utm_source=github&utm_medium=n8n-nodes-reviewlake),
+[Trustpilot](https://reviewlake.io/sources/trustpilot-reviews-api?utm_source=github&utm_medium=n8n-nodes-reviewlake)
+and more: see [supported sites](https://docs.reviewlake.io/guides/sites?utm_source=github&utm_medium=n8n-nodes-reviewlake). Every rating is on a 0 to 5 scale.
 
 ## Compatibility
 
@@ -67,7 +67,7 @@ Tested with n8n 2.50. No runtime dependencies.
 
 ## Resources
 
-- [ReviewLake documentation](https://docs.reviewlake.io)
+- [ReviewLake documentation](https://docs.reviewlake.io/?utm_source=github&utm_medium=n8n-nodes-reviewlake)
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes/)
 - Questions? [hello@reviewlake.io](mailto:hello@reviewlake.io)
 

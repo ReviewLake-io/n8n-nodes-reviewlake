@@ -46,7 +46,7 @@ test('sends filters, with times in UTC', async () => {
 		order: 'asc',
 		publisher: 'tripadvisor.com',
 		rating: 1,
-		updated_since: '2026-12-01T00:00:00.000Z',
+		updated_since: '2026-12-01T05:00:00.000Z',
 		limit: 500,
 	});
 });

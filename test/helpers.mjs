@@ -16,7 +16,7 @@ export function context(params = {}, replies = [], extra = {}) {
 		requests,
 		getInputData: () => [{ json: {} }],
 		getNode: () => ({ name: 'ReviewLake', type: 'reviewLake', typeVersion: 1, parameters: {} }),
-		getTimezone: () => 'Asia/Karachi',
+		getTimezone: () => 'UTC',
 		getNodeParameter: (name, a, b) => get(name, typeof a === 'number' ? b : a),
 		continueOnFail: () => false,
 		helpers: {

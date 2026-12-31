@@ -2,8 +2,7 @@ name: Publish
 
 # `npm run release` on a laptop bumps the version, commits, tags and pushes. The tag starts this
 # workflow, which publishes to npm with provenance (n8n requires it for verified nodes).
-# The first release needs an NPM_TOKEN secret, because npm can only trust a workflow for a package that
-# exists. After it, set this repository up under package settings → Trusted Publishers and delete the secret.
+# npm trusts this workflow (package settings → Trusted publisher), so no token is needed.
 
 on:
   push:
@@ -21,16 +20,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 'lts/*'
+          node-version: '24'
           cache: npm
+      # Trusted publishing needs npm 11.5.1 or newer.
+      - run: npm install --global npm@11
       - run: npm ci
       - run: npm test
-      - name: Publish
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          if [ -n "$NPM_TOKEN" ]; then npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"; fi
-          npm run release
+      - run: npm run release
 
   release:
     needs: publish
